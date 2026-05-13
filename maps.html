@@ -1,0 +1,944 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/x-icon" href="./assets/favicon/favicon.ico">
+    <title>Maps - AA2Reborn</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        @font-face {
+            font-family: 'ArchivoBlack';
+            font-style: normal;
+            font-weight: normal;
+            src: url('./assets/fonts/ArchivoBlack-Regular.ttf') format('truetype');
+        }
+
+        html, body {
+            width: 100%;
+            height: 100%;
+            font-family: "Courier New", monospace;
+            background: #1a1a1a;
+            color: #cccccc;
+            overflow-x: hidden;
+        }
+
+        /* Header Navigation */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            height: 70px;
+            background: rgba(26, 26, 26, 0.98);
+            border-bottom: 2px solid #cc3333;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 40px;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(10px);
+        }
+
+        .logo-brand {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            text-decoration: none;
+            color: #cc3333;
+            font-size: 24px;
+            font-weight: bold;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            transition: all 0.3s ease;
+            height: 45px;
+        }
+
+        .logo-brand img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .logo-brand:hover {
+            text-shadow: 0 0 10px rgba(204, 51, 51, 0.5);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+
+        .nav-link {
+            text-decoration: none;
+            color: #999999;
+            font-size: 12px;
+            font-weight: bold;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            transition: all 0.2s ease;
+            cursor: pointer;
+            border-bottom: 2px solid transparent;
+            padding-bottom: 5px;
+        }
+
+        .nav-link:hover {
+            color: #cc3333;
+            border-bottom-color: #cc3333;
+        }
+
+        /* Main Content */
+        main {
+            margin-top: 70px;
+            padding: 60px 40px;
+            min-height: calc(100vh - 70px);
+        }
+
+        h1 {
+            font-size: 48px;
+            color: #cc3333;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 40px;
+            border-bottom: 2px solid #cc3333;
+            padding-bottom: 20px;
+            text-align: center;
+        }
+
+        /* Maps Table Section */
+        .maps-container {
+            width: 100%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .maps-info {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #aaaaaa;
+            font-size: 14px;
+        }
+
+        .maps-table-wrapper {
+            overflow-x: auto;
+            border: 2px solid #cc3333;
+            background: #242424;
+            box-shadow: 0 4px 15px rgba(204, 51, 51, 0.2);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+        }
+
+        thead {
+            background: #1a1a1a;
+            border-bottom: 2px solid #cc3333;
+        }
+
+        th {
+            padding: 16px;
+            text-align: left;
+            font-weight: bold;
+            color: #cc3333;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            border-right: 1px solid #cc3333;
+        }
+
+        th:last-child {
+            border-right: none;
+        }
+
+        tbody tr {
+            border-bottom: 1px solid #3a3a3a;
+            transition: all 0.2s ease;
+        }
+
+        tbody tr:hover {
+            background: #2a2a2a;
+            box-shadow: inset 0 0 10px rgba(204, 51, 51, 0.1);
+        }
+
+        td {
+            padding: 14px 16px;
+            color: #cccccc;
+            border-right: 1px solid #3a3a3a;
+        }
+
+        td:last-child {
+            border-right: none;
+        }
+
+        .map-name {
+            color: #ff5555;
+            font-weight: bold;
+        }
+
+        .map-type {
+            padding: 4px 8px;
+            border-radius: 3px;
+            font-weight: bold;
+            text-transform: uppercase;
+            font-size: 11px;
+            display: inline-block;
+            letter-spacing: 0.5px;
+        }
+
+        .creator-link {
+            color: #66cc99;
+            text-decoration: none;
+            transition: all 0.2s ease;
+        }
+
+        .creator-link:hover {
+            color: #99ffcc;
+            text-decoration: underline;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 40px;
+            color: #999999;
+            font-size: 16px;
+        }
+
+        .loading-spinner {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            border: 3px solid #3a3a3a;
+            border-top: 3px solid #cc3333;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-bottom: 20px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .error {
+            background: #3a1a1a;
+            border: 2px solid #cc3333;
+            padding: 20px;
+            margin: 20px 0;
+            color: #ff5555;
+            text-align: center;
+            border-radius: 4px;
+        }
+
+        /* Pagination */
+        .pagination {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+            margin-top: 40px;
+            flex-wrap: wrap;
+        }
+
+        .pagination-btn {
+            padding: 12px 24px;
+            background: none;
+            color: #ffffff;
+            border: 2px solid #cc3333;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: bold;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            transition: all 0.3s ease;
+            font-family: "Courier New", monospace;
+        }
+
+        .pagination-btn:hover:not(:disabled) {
+            background: linear-gradient(135deg, #dd4444 0%, #ff5555 100%);
+            border-color: #ff5555;
+            box-shadow: 0 4px 15px rgba(204, 51, 51, 0.4);
+            transform: translateY(-2px);
+        }
+
+        .pagination-btn:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+            border-color: #666666;
+        }
+
+        .pagination-info {
+            color: #999999;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Search Box */
+        .search-box {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .search-input {
+            padding: 12px 16px;
+            background: #242424;
+            border: 2px solid #cc3333;
+            color: #cccccc;
+            font-size: 13px;
+            font-family: "Courier New", monospace;
+            border-radius: 4px;
+            min-width: 300px;
+            transition: all 0.3s ease;
+        }
+
+        .search-input::placeholder {
+            color: #666666;
+        }
+
+        .search-input:focus {
+            outline: none;
+            background: #2a2a2a;
+            box-shadow: 0 0 10px rgba(204, 51, 51, 0.4);
+        }
+
+        .search-btn {
+            padding: 12px 24px;
+            background: none;
+            color: #ffffff;
+            border: 2px solid #cc3333;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: bold;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            transition: all 0.3s ease;
+            font-family: "Courier New", monospace;
+        }
+
+        .search-btn:hover {
+            background: linear-gradient(135deg, #dd4444 0%, #ff5555 100%);
+            border-color: #ff5555;
+            box-shadow: 0 4px 15px rgba(204, 51, 51, 0.4);
+            transform: translateY(-2px);
+        }
+
+        .search-btn:active {
+            transform: translateY(0);
+        }
+
+        .search-clear {
+            background: rgba(204, 51, 51, 0.1);
+        }
+
+        .search-clear:hover {
+            background: linear-gradient(135deg, #554444 0%, #775555 100%);
+            border-color: #aa5555;
+            box-shadow: 0 4px 15px rgba(204, 51, 51, 0.2);
+        }
+
+        footer {
+            width: 100%;
+            padding: 20px 40px;
+            background: #0f0f0f;
+            border-top: 2px solid #cc3333;
+            text-align: center;
+            color: #666666;
+            font-size: 12px;
+            letter-spacing: 1px;
+            margin-top: 60px;
+        }
+
+        .how-to-vote h2 {
+            font-size: 36px;
+            color: #cc3333;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 25px;
+            border-bottom: 2px solid #cc3333;
+            padding-bottom: 15px;
+            text-align: center;
+        }
+
+        .vote-guide {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-bottom: 1rem;
+        }
+
+        .vote-step {
+            background: #2a2a2a;
+            border-left: 4px solid #cc3333;
+            padding: 15px 20px;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .vote-step:hover {
+            box-shadow: 0 4px 15px rgba(204, 51, 51, 0.2);
+            transform: translateX(5px);
+        }
+
+        .vote-step h3 {
+            font-size: 16px;
+            color: #ff5555;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+            font-family: 'Courier New', monospace;
+            font-weight: bold;
+        }
+
+        .vote-step p {
+            font-size: 13px;
+            color: #aaaaaa;
+            line-height: 1.4;
+            margin: 0;
+        }
+
+        ::-webkit-scrollbar {
+            width: 10px;
+            height: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #1a1a1a;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #3a3a3a;
+            border-radius: 5px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #cc3333;
+        }
+
+        @media (max-width: 1024px) {
+            main {
+                padding: 40px 40px;
+            }
+
+            h1 {
+                font-size: 36px;
+            }
+
+            table {
+                font-size: 12px;
+            }
+
+            th, td {
+                padding: 12px;
+            }
+
+            .how-to-vote h2 {
+                font-size: 36px;
+            }
+
+            .vote-step {
+                padding: 20px;
+            }
+
+            .vote-step h3 {
+                font-size: 16px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            header {
+                padding: 0 15px;
+                height: 60px;
+            }
+
+            .nav-links {
+                gap: 15px;
+            }
+
+            .nav-link {
+                font-size: 10px;
+            }
+
+            main {
+                margin-top: 60px;
+                padding: 30px 20px;
+            }
+
+            h1 {
+                font-size: 28px;
+                margin-bottom: 30px;
+            }
+
+            .maps-table-wrapper {
+                overflow-x: auto;
+            }
+
+            table {
+                font-size: 11px;
+                min-width: 800px;
+            }
+
+            th, td {
+                padding: 10px 8px;
+                font-size: 11px;
+            }
+
+            .map-type {
+                font-size: 9px;
+                padding: 3px 6px;
+            }
+
+            .pagination {
+                gap: 10px;
+            }
+
+            .pagination-btn {
+                padding: 10px 16px;
+                font-size: 11px;
+            }
+
+            .search-box {
+                margin-bottom: 25px;
+            }
+
+            .search-input {
+                min-width: 250px;
+                padding: 10px 12px;
+                font-size: 12px;
+            }
+
+            .search-btn {
+                padding: 10px 16px;
+                font-size: 11px;
+            }
+
+            .how-to-vote h2 {
+                font-size: 28px;
+                margin-bottom: 30px;
+            }
+
+            .vote-step {
+                padding: 18px;
+                border-left-width: 3px;
+            }
+
+            .vote-step h3 {
+                font-size: 15px;
+            }
+
+            .vote-step p {
+                font-size: 13px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            header {
+                height: auto;
+                min-height: 50px;
+                padding: 10px;
+                flex-direction: column;
+                justify-content: center;
+                gap: 10px;
+            }
+
+            .logo-brand {
+                height: 30px;
+                font-size: 14px;
+            }
+
+            .nav-links {
+                gap: 10px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .nav-link {
+                font-size: 9px;
+                letter-spacing: 0.5px;
+            }
+
+            main {
+                margin-top: 80px;
+                padding: 30px 15px;
+            }
+
+            h1 {
+                font-size: 22px;
+            }
+
+            .maps-table-wrapper {
+                overflow-x: auto;
+                border: 1px solid #cc3333;
+            }
+
+            table {
+                font-size: 10px;
+                min-width: 700px;
+            }
+
+            th, td {
+                padding: 8px 6px;
+                font-size: 10px;
+            }
+
+            .pagination-btn {
+                padding: 8px 12px;
+                font-size: 10px;
+            }
+
+            .pagination-info {
+                font-size: 10px;
+            }
+
+            .search-box {
+                margin-bottom: 20px;
+                gap: 8px;
+            }
+
+            .search-input {
+                min-width: calc(100% - 100px);
+                padding: 10px 10px;
+                font-size: 11px;
+            }
+
+            .search-btn {
+                padding: 8px 12px;
+                font-size: 10px;
+                letter-spacing: 0.5px;
+            }
+
+            .how-to-vote h2 {
+                font-size: 22px;
+                margin-bottom: 20px;
+            }
+
+            .vote-guide {
+                gap: 12px;
+            }
+
+            .vote-step {
+                padding: 12px 15px;
+                border-left-width: 3px;
+            }
+
+            .vote-step h3 {
+                font-size: 13px;
+                margin-bottom: 6px;
+            }
+
+            .vote-step p {
+                font-size: 11px;
+            }
+        }
+    </style>
+</head>
+<body>
+<header>
+    <a href="index.html" class="logo-brand"><img src="./assets/images/logo.webp" alt="AA2Reborn Logo"/></a>
+    <nav>
+        <ul class="nav-links">
+            <li><a href="#faq" class="nav-link">FAQ</a></li>
+            <li><a href="https://tracker.aa2reborn.com" target="_blank" class="nav-link">Tracker</a></li>
+            <li><a href="https://forum.aa2reborn.com" target="_blank" class="nav-link">Forum</a></li>
+            <li><a href="https://docs.aa2reborn.com" target="_blank" class="nav-link">Docs</a></li>
+            <li><a href="maps.html" class="nav-link">Maps</a></li>
+            <li><a href="credits.html" class="nav-link">Credits</a></li>
+        </ul>
+    </nav>
+</header>
+
+<main>
+    <h1>Maps</h1>
+    <div class="maps-container">
+        <div class="vote-guide">
+            <div class="vote-step">
+                <h3>!mapvote &lt;id&gt;</h3>
+                <p>Type this command in chat with the map ID from the table below</p>
+            </div>
+
+            <div class="vote-step">
+                <h3>!yes</h3>
+                <p>Confirm your vote</p>
+            </div>
+        </div>
+
+        <div class="search-box">
+            <input
+                type="text"
+                id="search-input"
+                placeholder="Search maps by name..."
+                class="search-input"
+            />
+            <button class="search-btn" onclick="performSearch()">Search</button>
+            <button class="search-btn search-clear" onclick="clearSearch()">Clear</button>
+        </div>
+
+        <div class="maps-info">
+            <span id="map-count">Loading maps...</span>
+        </div>
+
+        <div id="loading" class="loading">
+            <div class="loading-spinner"></div>
+            <p>Fetching maps from server...</p>
+        </div>
+
+        <div id="error" class="error" style="display: none;"></div>
+
+        <div id="maps-content" style="display: none;">
+            <div class="maps-table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Map Name</th>
+                            <th>Type</th>
+                            <th>Condition</th>
+                            <th>Time</th>
+                            <th>Weather</th>
+                            <th>Class</th>
+                            <th>Creator</th>
+                            <th>Created</th>
+                        </tr>
+                    </thead>
+                    <tbody id="maps-tbody">
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="pagination">
+                <button class="pagination-btn" id="prev-btn" onclick="loadPreviousPage()">← Previous</button>
+                <span class="pagination-info" id="page-info">Page 1</span>
+                <button class="pagination-btn" id="next-btn" onclick="loadNextPage()">Next →</button>
+            </div>
+        </div>
+
+    </div>
+</main>
+<p style="text-align: center">Many thanks to https://dodges-community.net/</p>
+
+<footer>
+    <p style="margin-bottom: 5px">&copy; 2026 AA2Reborn. All Rights Reserved. | America's Army is a trademark of the U.S. Army.</p>
+    <a href="terms_and_conditions.html" class="nav-link">Terms & privacy policy</a>
+</footer>
+
+<script>
+    let currentPage = 1;
+    let nextPageUrl = null;
+    let previousPageUrl = null;
+    let totalCount = 0;
+    let isSearching = false;
+    let currentSearchQuery = '';
+
+    const API_BASE = 'https://auth.aa2reborn.com/api/game/maps/';
+    const SEARCH_API = 'https://auth.aa2reborn.com/api/game/maps/search/';
+
+    async function fetchMaps(url = API_BASE) {
+        try {
+            document.getElementById('loading').style.display = 'block';
+            document.getElementById('error').style.display = 'none';
+            document.getElementById('maps-content').style.display = 'none';
+
+            const response = await fetch(url);
+            if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
+
+            const data = await response.json();
+
+            totalCount = data.count;
+            nextPageUrl = data.next;
+            previousPageUrl = data.previous;
+
+            // Calculate current page from URL
+            const urlParams = new URL(url).searchParams;
+            currentPage = parseInt(urlParams.get('page') || '1');
+
+            renderMaps(data.results);
+            updatePaginationButtons();
+
+            document.getElementById('loading').style.display = 'none';
+            document.getElementById('maps-content').style.display = 'block';
+        } catch (error) {
+            console.error('Error fetching maps:', error);
+            document.getElementById('loading').style.display = 'none';
+            document.getElementById('error').style.display = 'block';
+            document.getElementById('error').innerHTML = `
+                <strong>Error loading maps</strong><br>
+                ${error.message}<br>
+                <small>Please check your connection and try again.</small>
+            `;
+        }
+    }
+
+    function renderMaps(maps) {
+        const tbody = document.getElementById('maps-tbody');
+        tbody.innerHTML = '';
+
+        if (maps.length === 0) {
+            tbody.innerHTML = '<tr><td colspan="8" style="text-align: center; color: #999;">No maps found</td></tr>';
+            return;
+        }
+
+        maps.forEach(map => {
+            const row = document.createElement('tr');
+            row.innerHTML = `
+                <td style="color: #ffaa33; font-weight: bold;">${map.id}</td>
+                <td class="map-name">${escapeHtml(map.name)}</td>
+                <td>
+                    <span class="map-type type-${map.type.toLowerCase()}">
+                        ${map.type}
+                    </span>
+                </td>
+                <td>
+                    <span class="condition-${map.condition.toLowerCase()}">
+                        ${map.condition}
+                    </span>
+                </td>
+                <td>
+                    <span class="time-${map.time.toLowerCase()}">
+                        ${map.time}
+                    </span>
+                </td>
+                <td>
+                    <span class="weather-${map.weather.toLowerCase()}">
+                        ${map.weather}
+                    </span>
+                </td>
+                <td>${map.game_class}</td>
+                <td>
+                    <span class="creator-link">${escapeHtml(map.creator || 'Unknown')}</span>
+                </td>
+                <td>${formatDate(map.created_at)}</td>
+            `;
+            tbody.appendChild(row);
+        });
+
+        // Update map count
+        const startMap = (currentPage - 1) * maps.length + 1;
+        const endMap = startMap + maps.length - 1;
+        document.getElementById('map-count').textContent = `Showing maps from server (Total: ${totalCount} maps)`;
+    }
+
+    function updatePaginationButtons() {
+        document.getElementById('prev-btn').disabled = !previousPageUrl;
+        document.getElementById('next-btn').disabled = !nextPageUrl;
+        document.getElementById('page-info').textContent = `Page ${currentPage}`;
+    }
+
+    function loadNextPage() {
+        if (nextPageUrl) {
+            fetchMaps(nextPageUrl);
+        }
+    }
+
+    function loadPreviousPage() {
+        if (previousPageUrl) {
+            fetchMaps(previousPageUrl);
+        }
+    }
+
+    function formatDate(dateString) {
+        const date = new Date(dateString);
+        return date.toLocaleDateString('en-US', {
+            year: 'numeric',
+            month: 'short',
+            day: 'numeric'
+        });
+    }
+
+    function escapeHtml(text) {
+        const map = {
+            '&': '&amp;',
+            '<': '&lt;',
+            '>': '&gt;',
+            '"': '&quot;',
+            "'": '&#039;'
+        };
+        return text.replace(/[&<>"']/g, m => map[m]);
+    }
+
+    function performSearch() {
+        const searchInput = document.getElementById('search-input');
+        const query = searchInput.value.trim();
+
+        if (!query) {
+            alert('Please enter a search term');
+            return;
+        }
+
+        isSearching = true;
+        currentSearchQuery = query;
+        currentPage = 1;
+
+        const searchUrl = `${SEARCH_API}?name=${encodeURIComponent(query)}`;
+        fetchMaps(searchUrl);
+    }
+
+    function clearSearch() {
+        document.getElementById('search-input').value = '';
+        isSearching = false;
+        currentSearchQuery = '';
+        currentPage = 1;
+        fetchMaps(API_BASE);
+    }
+
+    // Load maps on page load
+    document.addEventListener('DOMContentLoaded', () => {
+        fetchMaps();
+
+        // Allow Enter key to search
+        document.getElementById('search-input').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                performSearch();
+            }
+        });
+
+        // Smooth scroll for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                const href = this.getAttribute('href');
+                if (href !== '#') {
+                    e.preventDefault();
+                    const target = document.querySelector(href);
+                    if (target) {
+                        target.scrollIntoView({behavior: 'smooth'});
+                    }
+                }
+            });
+        });
+    });
+</script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
