@@ -10,6 +10,7 @@
 
 
     <title>AA2Reborn - America's Army 2 Reborn</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         * {
             margin: 0;
@@ -37,6 +38,22 @@
             background: #1a1a1a;
             color: #cccccc;
             overflow-x: hidden;
+        }
+
+        .faq-answer > a:visited {
+            color: pink;
+            background-color: transparent;
+            text-decoration: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        .faq-answer > a {
+            color: #ff3d5f;
+            background-color: transparent;
+            text-decoration: none;
+            margin: 0;
+            padding: 0;
         }
 
         /* Header Navigation */
@@ -267,6 +284,49 @@
             color: #666666;
             font-size: 12px;
             letter-spacing: 1px;
+        }
+
+        .footer-social {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .social-link {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: rgba(204, 51, 51, 0.1);
+            border: 2px solid #cc3333;
+            border-radius: 50%;
+            color: #cc3333;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-size: 18px;
+        }
+
+        .social-link:hover {
+            background: #cc3333;
+            color: #ffffff;
+            transform: translateY(-3px);
+            box-shadow: 0 4px 12px rgba(204, 51, 51, 0.4);
+        }
+
+        .footer-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            align-items: center;
         }
 
         .faq-item:hover {
@@ -515,6 +575,16 @@
             .features-grid {
                 grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
             }
+
+            .footer-social {
+                gap: 15px;
+            }
+
+            .social-link {
+                width: 36px;
+                height: 36px;
+                font-size: 16px;
+            }
         }
 
         @media (max-width: 768px) {
@@ -596,6 +666,21 @@
             .features-grid {
                 grid-template-columns: 1fr;
             }
+
+            footer {
+                padding: 15px 20px;
+                font-size: 11px;
+            }
+
+            .footer-social {
+                gap: 12px;
+            }
+
+            .social-link {
+                width: 36px;
+                height: 36px;
+                font-size: 16px;
+            }
         }
 
         @media (max-width: 480px) {
@@ -672,6 +757,26 @@
             .video h2 {
                 font-size: 22px;
             }
+
+            footer {
+                padding: 12px 10px;
+                font-size: 10px;
+            }
+
+            .footer-social {
+                gap: 10px;
+            }
+
+            .social-link {
+                width: 32px;
+                height: 32px;
+                font-size: 14px;
+            }
+
+            .footer-links {
+                flex-direction: column;
+                gap: 8px;
+            }
         }
     </style>
 </head>
@@ -697,7 +802,8 @@
         <div class="hero-content">
             <h1>AMERICA'S ARMY 2</h1>
             <h1 class="reborn-text">REBORN</h1>
-            <p class="bebas-neue-regular">Experience the legendary tactical warfare of <span style="color: #cc3333">America's Army 2.8.5 </span>in its true reborn glory. Free to play,
+            <p class="bebas-neue-regular">Experience the legendary tactical warfare of <span style="color: #cc3333">America's Army 2.8.5 </span>in
+                its true reborn glory. Free to play,
                 forever.</p>
             <a href="https://docs.aa2reborn.com/game-installation.html" class="download-btn">Download Game</a>
         </div>
@@ -805,10 +911,10 @@
             <div class="faq-item">
                 <div class="faq-question" onclick="toggleFaq(this)">
                     <span class="faq-toggle"></span>
-                    Does it run on Linux/Mac?
+                    Does it run on Linux?
                 </div>
                 <div class="faq-answer">
-                    Natively, no. You can run it just fine through Wine. More info coming soon on docs.
+                    <a class="faq-link" href="https://docs.aa2reborn.com/game-installation.html#linux">Yes!</a>
                 </div>
             </div>
 
@@ -830,8 +936,7 @@
                 <div class="faq-answer">
                     You can join our community by downloading the game client and signing up on the game client. Visit
                     our
-                    forums to connect with other players, join squads, and participate in community events. More info
-                    coming soon on May 3rd.
+                    forums and also our Discord: <a href="https://discord.gg/XU9XcnhCVf" target="_blank">https://discord.gg/XU9XcnhCVf</a>
                 </div>
             </div>
 
@@ -852,7 +957,7 @@
                     How can I make my own dedicated server?
                 </div>
                 <div class="faq-answer">
-                    Info on the docs on May 3rd, it'll be really easy.
+                    Follow our step-by-step guide in the documentation: <a href="https://docs.aa2reborn.com/dedicated-servers.html" target="_blank">https://docs.aa2reborn.com/dedicated-servers.html</a>
                 </div>
             </div>
         </div>
@@ -889,9 +994,21 @@
     });
 </script>
 <footer>
-    <p style="margin-bottom: 5px">&copy; 2026 AA2Reborn. All Rights Reserved. | America's Army is a trademark of the
-        U.S. Army.</p>
-    <a href="terms_and_conditions.html" class="nav-link">Terms & privacy policy</a>
+    <div class="footer-content">
+
+        <div class="footer-links">
+            <p style="margin: 0;">&copy; 2026 AA2Reborn. All Rights Reserved. | America's Army is a trademark of the U.S. Army.</p>
+        </div>
+        <a href="terms_and_conditions.html" class="nav-link">Terms & privacy policy</a>
+        <div class="footer-social">
+            <a href="https://www.youtube.com/@aa2reborn" target="_blank" rel="noopener noreferrer" class="social-link" title="YouTube">
+                <i class="fab fa-youtube"></i>
+            </a>
+            <a href="https://discord.gg/XU9XcnhCVf" target="_blank" rel="noopener noreferrer" class="social-link" title="Discord">
+                <i class="fab fa-discord"></i>
+            </a>
+        </div>
+    </div>
 </footer>
 </body>
 </html>

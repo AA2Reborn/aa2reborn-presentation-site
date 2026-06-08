@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="icon" type="image/x-icon" href="./assets/favicon/favicon.ico">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <title>Maps - AA2Reborn</title>
     <style>
         * {
@@ -360,6 +361,49 @@
             margin-top: 60px;
         }
 
+        .footer-social {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .social-link {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: rgba(204, 51, 51, 0.1);
+            border: 2px solid #cc3333;
+            border-radius: 50%;
+            color: #cc3333;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-size: 18px;
+        }
+
+        .social-link:hover {
+            background: #cc3333;
+            color: #ffffff;
+            transform: translateY(-3px);
+            box-shadow: 0 4px 12px rgba(204, 51, 51, 0.4);
+        }
+
+        .footer-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            align-items: center;
+        }
+
         .how-to-vote h2 {
             font-size: 36px;
             color: #cc3333;
@@ -455,6 +499,16 @@
             .vote-step h3 {
                 font-size: 16px;
             }
+
+            .footer-social {
+                gap: 15px;
+            }
+
+            .social-link {
+                width: 36px;
+                height: 36px;
+                font-size: 16px;
+            }
         }
 
         @media (max-width: 768px) {
@@ -540,6 +594,21 @@
 
             .vote-step p {
                 font-size: 13px;
+            }
+
+            footer {
+                padding: 15px 20px;
+                font-size: 11px;
+            }
+
+            .footer-social {
+                gap: 12px;
+            }
+
+            .social-link {
+                width: 36px;
+                height: 36px;
+                font-size: 16px;
             }
         }
 
@@ -641,6 +710,26 @@
             .vote-step p {
                 font-size: 11px;
             }
+
+            footer {
+                padding: 12px 10px;
+                font-size: 10px;
+            }
+
+            .footer-social {
+                gap: 10px;
+            }
+
+            .social-link {
+                width: 32px;
+                height: 32px;
+                font-size: 14px;
+            }
+
+            .footer-links {
+                flex-direction: column;
+                gap: 8px;
+            }
         }
     </style>
 </head>
@@ -729,8 +818,21 @@
 <p style="text-align: center">Many thanks to https://dodges-community.net/</p>
 
 <footer>
-    <p style="margin-bottom: 5px">&copy; 2026 AA2Reborn. All Rights Reserved. | America's Army is a trademark of the U.S. Army.</p>
-    <a href="terms_and_conditions.html" class="nav-link">Terms & privacy policy</a>
+    <div class="footer-content">
+
+        <div class="footer-links">
+            <p style="margin: 0;">&copy; 2026 AA2Reborn. All Rights Reserved. | America's Army is a trademark of the U.S. Army.</p>
+        </div>
+        <a href="terms_and_conditions.html" class="nav-link">Terms & privacy policy</a>
+        <div class="footer-social">
+            <a href="https://www.youtube.com/@aa2reborn" target="_blank" rel="noopener noreferrer" class="social-link" title="YouTube">
+                <i class="fab fa-youtube"></i>
+            </a>
+            <a href="https://discord.gg/XU9XcnhCVf" target="_blank" rel="noopener noreferrer" class="social-link" title="Discord">
+                <i class="fab fa-discord"></i>
+            </a>
+        </div>
+    </div>
 </footer>
 
 <script>
